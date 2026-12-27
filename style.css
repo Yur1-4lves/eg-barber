@@ -219,7 +219,7 @@ em {
 }
 .hero__tagline em { color: #fff; }
 
-.hero__text { color: var(--muted); max-width: 46ch; margin-bottom: 2.25rem; }
+.hero__text { color: var(--silver); font-size: 1.15rem; font-weight: 600; letter-spacing: .02em; max-width: 46ch; margin-bottom: 2.25rem; }
 
 .hero__actions { display: flex; flex-wrap: wrap; gap: .9rem; }
 
@@ -299,13 +299,23 @@ em {
 .section__lead { color: var(--muted); max-width: 52ch; }
 
 /* ---------- 8. Serviços ---------- */
-.services__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.services__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+
+.services__help {
+  margin-top: 2rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;
+  padding: 1.25rem 1.5rem; border-radius: var(--radius);
+  border: 1px dashed var(--line-strong);
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 1px, transparent 1px 4px), var(--ink);
+}
+.services__help p { color: var(--muted); }
+.services__help strong { color: var(--text); font-weight: 700; }
 
 .service-card {
   position: relative;
   display: flex; flex-direction: column;
-  padding: 2rem 1.85rem 1.75rem;
-  min-height: 300px;
+  padding: 1.75rem 1.5rem 1.5rem;
+  min-height: 270px;
   border-radius: var(--radius);
   background: linear-gradient(180deg, var(--graphite), var(--ink-2));
   border: 1px solid var(--line);
@@ -323,13 +333,13 @@ em {
 .service-card__num {
   font-family: var(--font-display); font-variation-settings: "wdth" 125; font-weight: 300;
   font-size: .85rem; letter-spacing: .2em; color: var(--muted);
-  margin-bottom: auto; padding-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 .service-card__title {
   font-family: var(--font-display); font-variation-settings: "wdth" 115; font-weight: 800;
-  font-size: 1.6rem; line-height: 1.1; margin-bottom: .65rem;
+  font-size: 1.5rem; line-height: 1.1; margin-bottom: .6rem;
 }
-.service-card__desc { color: var(--muted); font-size: .95rem; margin-bottom: 1.6rem; }
+.service-card__desc { color: var(--muted); font-size: .95rem; margin-bottom: 1.6rem; flex: 1; }
 
 .service-card__foot {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
@@ -337,7 +347,7 @@ em {
 }
 .price { display: flex; flex-direction: column; line-height: 1.2; }
 .price__label { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-.price__value { font-family: var(--font-display); font-variation-settings: "wdth" 110; font-weight: 700; font-size: 1.3rem; }
+.price__value { font-family: var(--font-display); font-variation-settings: "wdth" 110; font-weight: 800; font-size: 1.45rem; white-space: nowrap; }
 
 .service-card__cta {
   display: inline-flex; align-items: center; gap: .45rem;
@@ -391,13 +401,13 @@ em {
 .about__list span { font-family: var(--font-display); font-variation-settings: "wdth" 125; font-size: .75rem; letter-spacing: .2em; color: var(--muted); }
 
 /* ---------- 10. Galeria ---------- */
-.gallery__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.gallery__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
 /* Fotos novas entram automaticamente nesta grade */
 
 .gallery__item { position: relative; }
 .gallery__btn {
   display: block; width: 100%; padding: 0;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   border-radius: var(--radius); overflow: hidden;
   border: 1px solid var(--line);
   background: var(--graphite);
@@ -405,7 +415,8 @@ em {
 }
 .gallery__btn img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
 .gallery__btn:hover img { transform: scale(1.05); }
-.gallery__item:nth-child(3n+2) { transform: translateY(2.5rem); } /* leve escalonamento editorial */
+.gallery__item:nth-child(even) { transform: translateY(2.5rem); } /* leve escalonamento editorial */
+.gallery { padding-bottom: calc(clamp(5rem, 11vw, 8.5rem) + 2.5rem); }
 
 .gallery__item figcaption {
   display: flex; justify-content: space-between; align-items: center;
@@ -430,28 +441,36 @@ em {
 .lightbox__nav { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line-strong); font-size: 1.8rem; line-height: 1; transition: background .3s; }
 .lightbox__nav:hover, .lightbox__close:hover { background: rgba(255,255,255,.08); border-radius: 50%; }
 
-/* ---------- 11. Agendamento ---------- */
+/* ---------- 11. Agendamento (com foto do salão) ---------- */
 .booking__panel {
-  display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center;
-  padding: clamp(2.25rem, 6vw, 4.5rem);
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: clamp(520px, 46vw, 640px);
+  display: flex; align-items: center;
+  padding: clamp(2.25rem, 5vw, 4.5rem);
   border-radius: calc(var(--radius) + 8px);
   border: 1px solid var(--line-strong);
-  background:
-    radial-gradient(70% 90% at 0% 0%, rgba(220,222,230,.12), transparent 60%),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 4px),
-    linear-gradient(160deg, #1d1d21, #0e0e10);
-  position: relative; overflow: hidden;
+  background: var(--graphite);
 }
-.booking__intro > p:not(.eyebrow):not(.booking__phone) { color: var(--muted); margin-bottom: 2rem; max-width: 44ch; }
+.booking__photo { position: absolute; inset: 0; z-index: -2; }
+.booking__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+/* escurece o lado do texto e mantém a cadeira e a janela visíveis à direita */
+.booking__panel::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(10,10,11,.97) 0%, rgba(10,10,11,.92) 34%, rgba(10,10,11,.45) 60%, rgba(10,10,11,0) 80%),
+    linear-gradient(0deg, rgba(10,10,11,.55), transparent 35%);
+}
+.booking__intro { max-width: 470px; }
+.booking__intro > p:not(.eyebrow):not(.booking__phone) { color: #c4c6cc; margin-bottom: 2rem; max-width: 40ch; }
 .booking__phone { margin-top: 1rem; font-size: .9rem; color: var(--muted); }
 .booking__phone a { color: var(--text); border-bottom: 1px solid var(--line-strong); transition: border-color .3s; }
 .booking__phone a:hover { border-color: var(--text); }
 
-.booking__steps { display: grid; gap: 1rem; counter-reset: step; }
+.booking__steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 1.1rem; }
 .booking__steps li {
   display: flex; gap: 1.1rem; align-items: flex-start;
-  padding: 1.25rem 1.35rem; border-radius: var(--radius-sm);
-  background: rgba(255,255,255,.025); border: 1px solid var(--line);
+  padding: 1.35rem 1.4rem; border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--graphite), var(--ink-2)); border: 1px solid var(--line);
 }
 .booking__step-num {
   flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%;
@@ -544,11 +563,12 @@ em {
 /* ---------- 15. Animações de entrada (ativadas pelo script.js) ---------- */
 .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
-.js .gallery__item.reveal.is-visible:nth-child(3n+2) { transform: translateY(2.5rem); }
+.js .gallery__item.reveal.is-visible:nth-child(even) { transform: translateY(2.5rem); }
 
 /* ---------- 16. Responsivo ---------- */
 @media (max-width: 1024px) {
   .services__grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery__grid { grid-template-columns: repeat(2, 1fr); }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .nav__list { gap: 1.4rem; }
 }
@@ -585,19 +605,31 @@ em {
   .hero__text { margin-bottom: 1.75rem; }
   .hero__scroll { display: none; }
 
-  .about__grid, .booking__panel, .location__grid { grid-template-columns: 1fr; }
+  .about__grid, .location__grid { grid-template-columns: 1fr; }
+
+  /* Agendamento no celular: foto vertical inteira em cima, texto embaixo */
+  .booking__panel { flex-direction: column; align-items: stretch; min-height: 0; padding: 0; }
+  .booking__photo { position: relative; inset: auto; z-index: 0; display: block; }
+  .booking__photo img { height: auto; aspect-ratio: 900 / 1300; object-position: center 35%; }
+  .booking__panel::before { z-index: 1; background: linear-gradient(0deg, var(--graphite) 0%, rgba(24,24,27,.85) 14%, transparent 38%); height: auto; bottom: auto; top: 0; aspect-ratio: 900 / 1300; }
+  .booking__intro { position: relative; z-index: 2; max-width: none; padding: 0 1.5rem 2rem; margin-top: -5.5rem; }
+  .booking__steps { grid-template-columns: 1fr; }
   .about__media { min-height: 0; aspect-ratio: 1 / 1; max-width: 520px; width: 100%; }
 }
 
 @media (max-width: 640px) {
   body { font-size: 1rem; }
-  .services__grid, .gallery__grid { grid-template-columns: 1fr; }
-  .gallery__item:nth-child(3n+2), .js .gallery__item.reveal.is-visible:nth-child(3n+2) { transform: none; }
-  .gallery__btn { aspect-ratio: 1 / 1; }
+  .services__grid { grid-template-columns: 1fr; }
+  .gallery__grid { gap: .75rem; }
+  .gallery__item:nth-child(even), .js .gallery__item.reveal.is-visible:nth-child(even) { transform: translateY(1.5rem); }
+  .gallery__item figcaption { font-size: .82rem; flex-direction: column; align-items: flex-start; gap: .1rem; padding-top: .6rem; }
+  .gallery__item figcaption span { font-size: .6rem; }
+  .services__help { flex-direction: column; align-items: stretch; text-align: left; }
+  .services__help .btn { width: 100%; }
   .section__head--row { gap: .5rem; }
   .eyebrow { margin-bottom: 1rem; }
   .service-card { min-height: 0; }
-  .service-card__num { padding-bottom: 1.5rem; }
+  .service-card__num { margin-bottom: 1.25rem; }
   .hero__actions .btn { flex: 1 1 100%; }
   .location__actions .btn { flex: 1 1 100%; }
   .location__map { aspect-ratio: 1 / 1; }
