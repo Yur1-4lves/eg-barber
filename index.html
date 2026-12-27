@@ -39,6 +39,14 @@
     "name": "EG BARBER",
     "image": "https://yur1-4lves.github.io/eg-barber/assets/img/og-image.jpg",
     "telephone": "+55 85 9254-0055",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Emídio Pereira de Araújo, 13 - Sereno de Cima",
+      "addressLocality": "Ocara",
+      "addressRegion": "CE",
+      "postalCode": "62755-000",
+      "addressCountry": "BR"
+    },
     "foundingDate": "2014",
     "geo": { "@type": "GeoCoordinates", "latitude": -4.516426, "longitude": -38.611459 },
     "hasMap": "https://maps.app.goo.gl/ZH6TRjwsHhntQ4YaA"
@@ -416,7 +424,10 @@
         <div class="location__info reveal">
           <p class="eyebrow"><span class="eyebrow__line"></span>Localização</p>
           <h2 class="section__title" id="localizacao-title">Onde <em>estamos?</em></h2>
-          <p>Encontre a EG BARBER no mapa e trace sua rota com um toque. Se precisar de ajuda para chegar, é só chamar no WhatsApp.</p>
+          <address class="location__address">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span>R. Emídio Pereira de Araújo, 13<br>Sereno de Cima<br>Ocara - CE, 62755-000</span>
+          </address>
 
           <div class="location__actions">
             <a class="btn btn--chrome btn--lg" data-maps
