@@ -21,8 +21,8 @@ const CONFIG = {
   // Link oficial do Google Maps (botão "Como chegar")
   mapsUrl: "https://maps.app.goo.gl/ZH6TRjwsHhntQ4YaA",
 
-  // Mapa incorporado (coordenadas do mesmo link oficial)
-  mapsEmbedUrl: "https://www.google.com/maps?q=-4.516426,-38.611459&z=17&output=embed",
+  // Mapa incorporado (coordenadas do mesmo link oficial). t=k = satélite, z = zoom
+  mapsEmbedUrl: "https://www.google.com/maps?q=-4.516426,-38.611459&z=18&t=k&output=embed",
 };
 
 document.documentElement.classList.add("js");
